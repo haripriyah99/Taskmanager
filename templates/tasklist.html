@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %} add task{% endblock %}
+{% block content %}
+<h2>ADDTASK</h2>
+<table class="table table-bordered">
+<thead class="table-dark">
+<tr>
+    <th>Title</th>
+    <th>Status</th>
+    <th>Date</th>
+    <th>Actions</th>
+</tr>
+</thead>
+
+<tbody>
+{% for task in tasks %}
+<tr>
+    <td>{{task.title}}</td>
+
+    <td>
+        {% if task.is_completed %}
+            <span class="text-success">
+                <i class="bi bi-check-circle"></i> Completed
+            </span>
+        {% else %}
+            <span class="text-warning">
+                <i class="bi bi-hourglass-split"></i> Pending
+            </span>
+        {% endif %}
+    </td>
+
+    <td>{{task.created_at}}</td>
+
+    <td>
+        <a href="{% url 'toggletask' task.id %}" class="btn btn-sm btn-info">
+            <i class="bi bi-arrow-repeat"></i>toggle
+        </a>
+
+        <a href="{% url 'edittask' task.id %}" class="btn btn-sm btn-primary">
+            <i class="bi bi-pencil"></i>edit
+        </a>
+
+        <a href="{% url 'deletetask' task.id %}" class="btn btn-sm btn-danger">
+            <i class="bi bi-trash"></i>delete
+        </a>
+    </td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+{% endblock %}
